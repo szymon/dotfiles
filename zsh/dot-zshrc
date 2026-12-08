@@ -1,20 +1,7 @@
 
 autoload -Uz compinit
+setopt interactivecomments
 compinit
-
-export ZSH="$HOME/.oh-my-zsh"
-
-ZSH_THEME="robbyrussell"
-
-# Uncomment the following line if pasting URLs and other text is messed up.
-# DISABLE_MAGIC_FUNCTIONS="true"
-
-# Uncomment the following line to disable colors in ls.
-# DISABLE_LS_COLORS="true"
-
-plugins=(git direnv)
-
-source $ZSH/oh-my-zsh.sh
 
 # User configuration
 
@@ -47,20 +34,22 @@ export PNPM_HOME=/Users/srams/Library/pnpm
 export PATH="$PNPM_HOME:$PATH"
 
 export PATH="/Applications/Ghostty.app/Contents/MacOS:$PATH"
+export PATH="/Applications/Rex.app/Contents/MaCOS/Rex:$PATH"
 
 source <(kubectl completion zsh)
 source <(fzf --zsh)
 
-if command velero &> /dev/null; then
+if command velero 2>&1 >/dev/null; then
     source <(velero completion zsh)
 fi
 
-if command jj &> /dev/null; then
+if command jj help 2>&1 >/dev/null; then
     source <(jj util completion zsh)
 fi
 
 # bindkey -s ^o "tmux-sessionizer"
 
+bindkey ^q send-input
 
 alias k=kubectl
 
@@ -81,3 +70,13 @@ export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 export PATH="$HOME/.pnpm/node_modules/bin:${PATH}"
 
 export GOPRIVATE=gitlab.cloudferro.com/*
+
+export LESS="--mouse"
+export PAGER="less --mouse --RAW-CONTROL-CHARS --quit-if-one-screen --no-init"
+
+
+eval "$(starship init zsh)"
+eval "$(direnv hook zsh)"
+
+
+WORDCHARS=''

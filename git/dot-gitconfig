@@ -97,6 +97,7 @@
 	file = ~/.mailmap
 [safe]
 	directory = /Users/srams/code/mk8s/main
+	directory = /Users/srams/code
 	# directory = /home/srams/tools/neovim
 
 [gpg]
@@ -124,3 +125,7 @@
 	required = true
 [coderabbit]
 	machineId = cli/01bb2c0312044a16aa984d8379b55c2f
+
+
+[url "ssh://git@gitlab.cloudferro.com/"]
+       insteadOf = https://gitlab.cloudferro.com/

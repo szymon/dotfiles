@@ -1,7 +1,7 @@
 local gitsigns = require("gitsigns")
 
 gitsigns.setup({
-    watch_gitdir = { interval = 1000 },
+	watch_gitdir = { interval = 1000 },
 })
 
 vim.api.nvim_set_hl(0, "GitSignsAdd", { link = "SignAdd" })
@@ -19,3 +19,4 @@ vim.keymap.set("n", "<leader>hp", gitsigns.preview_hunk, { desc = "[gitsigns] pr
 vim.keymap.set("n", "<leader>hb", gitsigns.blame_line, { desc = "[gitsigns] blame line" })
 vim.keymap.set("n", "[h", gitsigns.prev_hunk, { desc = "[gitsigns] prev hunk" })
 vim.keymap.set("n", "]h", gitsigns.next_hunk, { desc = "[gitsigns] next hunk" })
+vim.keymap.set("n", "<leader>gs", [[ :Git<cr> ]], { desc = "[fugitive] git status" })

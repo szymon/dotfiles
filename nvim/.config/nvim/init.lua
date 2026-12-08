@@ -16,6 +16,9 @@ vim.opt.undodir = os.getenv("HOME") .. "/.vim/undo"
 vim.opt.undofile = true
 vim.opt.updatetime = 200
 
+vim.opt.guifont = "berkeley mono"
+vim.opt.guifontwide = "LXGW WenKai:h16"
+
 -- vim.o.autocomplete = true
 -- vim.opt.complete:append("o")
 -- vim.opt.completeopt = { "menuone", "noselect", "noinsert" }

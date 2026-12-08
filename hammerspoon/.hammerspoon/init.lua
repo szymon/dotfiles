@@ -75,7 +75,7 @@ end)
 
 Apps = {
     { "1", "Helium" },
-    { "2", "Ghostty" },
+    { "2", "Rex" },
     { "4", "Microsoft Teams" },
     { "3", "Slack" },
 }
@@ -87,3 +87,15 @@ for _, app in ipairs(Apps) do
 end
 
 hs.alert.show("Config loaded")
+
+
+-- local sectionToBacktick = hs.eventtap.new(
+--   { hs.eventtap.event.types.keyDown, hs.eventtap.event.types.keyUp },
+--   function(event)
+--     if event:getKeyCode() == 10 then
+--       event:setKeyCode(50)
+--     end
+--     return false -- pass the (modified) event through
+--   end
+-- )
+-- sectionToBacktick:start()
